@@ -1,0 +1,16 @@
+@model Guest
+@{
+    ViewData["Title"] = "Edit Guest";
+}
+<h2>Edit Guest</h2>
+<div class="card mt-3"><div class="card-body">
+    <form asp-action="Edit" asp-route-id="@Model.GuestId" method="post">
+        <input type="hidden" asp-for="GuestId" />
+        <partial name="_GuestFields" model="Model" />
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

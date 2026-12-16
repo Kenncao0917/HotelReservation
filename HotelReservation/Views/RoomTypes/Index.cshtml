@@ -1,0 +1,36 @@
+@model IEnumerable<RoomType>
+@{
+    ViewData["Title"] = "Room Types";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Room Types and Rates</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add Room Type</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Name)</th>
+                <th>@Html.DisplayNameFor(m => m.Description)</th>
+                <th>@Html.DisplayNameFor(m => m.RatePerNight)</th>
+                <th>@Html.DisplayNameFor(m => m.Capacity)</th>
+                <th style="width:160px">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Name</td>
+                    <td>@t.Description</td>
+                    <td>PHP @t.RatePerNight.ToString("N2")</td>
+                    <td>@t.Capacity</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@t.RoomTypeId">Edit</a>
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@t.RoomTypeId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

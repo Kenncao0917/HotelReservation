@@ -1,0 +1,65 @@
+@model AvailabilityViewModel
+@{
+    ViewData["Title"] = "Check Availability";
+}
+<h2>Check Room Availability</h2>
+
+<div class="card mt-3 mb-4"><div class="card-body">
+    <form method="get" asp-action="Availability" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger col-12"></div>
+        <div class="col-12 col-md-3">
+            <label class="form-label">Check-in Date</label>
+            <input type="date" name="checkIn" class="form-control" required
+                   value="@(Model.CheckIn.HasValue ? Model.CheckIn.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label">Check-out Date</label>
+            <input type="date" name="checkOut" class="form-control" required
+                   value="@(Model.CheckOut.HasValue ? Model.CheckOut.Value.ToString("yyyy-MM-dd") : "")" />
+        </div>
+        <div class="col-12 col-md-3">
+            <label class="form-label">Room Type (optional)</label>
+            <select name="roomTypeId" asp-items="ViewBag.RoomTypes" class="form-select">
+                <option value="">All room types</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+</div></div>
+
+@if (Model.Searched)
+{
+    <h4>Available Rooms (@Model.AvailableRooms.Count)</h4>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Room</th><th>Type</th><th>Capacity</th><th>Rate per Night</th><th>Estimated Total</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var room in Model.AvailableRooms)
+                {
+                    int nights = (Model.CheckOut!.Value.Date - Model.CheckIn!.Value.Date).Days;
+                    <tr>
+                        <td>@room.RoomNumber</td>
+                        <td>@room.RoomType?.Name</td>
+                        <td>@room.RoomType?.Capacity</td>
+                        <td>PHP @room.RoomType?.RatePerNight.ToString("N2")</td>
+                        <td>PHP @((nights * (room.RoomType?.RatePerNight ?? 0)).ToString("N2")) (@nights night(s))</td>
+                        <td>
+                            <a class="btn btn-sm btn-success" asp-action="Create"
+                               asp-route-roomId="@room.RoomId"
+                               asp-route-checkIn="@Model.CheckIn.Value.ToString("yyyy-MM-dd")"
+                               asp-route-checkOut="@Model.CheckOut.Value.ToString("yyyy-MM-dd")">Reserve</a>
+                        </td>
+                    </tr>
+                }
+                @if (Model.AvailableRooms.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center text-muted">No rooms are available for the selected dates.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

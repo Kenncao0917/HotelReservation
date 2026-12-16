@@ -1,0 +1,31 @@
+@model IEnumerable<Payment>
+@{
+    ViewData["Title"] = "Billing";
+}
+<h2>Billing and Payments</h2>
+<p class="text-muted">To record a payment, open <a asp-controller="Reservations" asp-action="Index">Reservations</a> and click <strong>Pay</strong>.</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr><th>Date</th><th>Reservation</th><th>Guest</th><th>Amount</th><th>Method</th><th>Remarks</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.PaymentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td><a asp-controller="Reservations" asp-action="Details" asp-route-id="@p.ReservationId">#@p.ReservationId</a></td>
+                    <td>@p.Reservation?.Guest?.FullName</td>
+                    <td>PHP @p.Amount.ToString("N2")</td>
+                    <td>@p.PaymentMethod</td>
+                    <td>@p.Remarks</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted">No payments recorded.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

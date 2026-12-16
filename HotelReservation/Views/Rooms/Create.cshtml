@@ -1,0 +1,15 @@
+@model Room
+@{
+    ViewData["Title"] = "Add Room";
+}
+<h2>Add Room</h2>
+<div class="card mt-3"><div class="card-body">
+    <form asp-action="Create" method="post">
+        <partial name="_RoomFields" model="Model" />
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

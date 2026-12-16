@@ -1,0 +1,16 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Edit Reservation";
+}
+<h2>Edit Reservation #@Model.ReservationId</h2>
+<div class="card mt-3"><div class="card-body">
+    <form asp-action="Edit" asp-route-id="@Model.ReservationId" method="post">
+        <input type="hidden" asp-for="ReservationId" />
+        <partial name="_ReservationFields" model="Model" />
+        <button type="submit" class="btn btn-primary">Update Reservation</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

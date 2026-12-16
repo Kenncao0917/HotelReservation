@@ -1,0 +1,17 @@
+@model Reservation
+@{
+    ViewData["Title"] = "New Reservation";
+}
+<h2>New Reservation</h2>
+<div class="card mt-3"><div class="card-body">
+    <form asp-action="Create" method="post">
+        <partial name="_ReservationFields" model="Model" />
+        <p class="text-muted">The system checks room availability and computes the total cost (nights x rate) when you save.</p>
+        <button type="submit" class="btn btn-primary">Save Reservation</button>
+        <a class="btn btn-outline-primary" asp-action="Availability">Check Availability</a>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div></div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

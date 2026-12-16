@@ -1,0 +1,29 @@
+@model Room
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row">
+    <div class="col-12 col-md-6 mb-3">
+        <label asp-for="RoomNumber" class="form-label"></label>
+        <input asp-for="RoomNumber" class="form-control" />
+        <span asp-validation-for="RoomNumber" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-6 mb-3">
+        <label asp-for="RoomTypeId" class="form-label"></label>
+        <select asp-for="RoomTypeId" asp-items="ViewBag.RoomTypes" class="form-select"></select>
+        <span asp-validation-for="RoomTypeId" class="text-danger"></span>
+    </div>
+    <div class="col-6 mb-3">
+        <label asp-for="Floor" class="form-label"></label>
+        <input asp-for="Floor" class="form-control" />
+        <span asp-validation-for="Floor" class="text-danger"></span>
+    </div>
+    <div class="col-6 mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select">
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Maintenance">Maintenance</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+</div>

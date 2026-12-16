@@ -1,0 +1,62 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Reservation Details";
+    decimal paid = Model.Payments.Sum(p => p.Amount);
+    decimal balance = Model.TotalCost - paid;
+}
+<h2>Reservation #@Model.ReservationId</h2>
+
+<div class="row g-3 mt-1">
+    <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-header">Booking</div><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Guest</dt><dd class="col-sm-7">@Model.Guest?.FullName</dd>
+                <dt class="col-sm-5">Room</dt><dd class="col-sm-7">@Model.Room?.RoomNumber (@Model.Room?.RoomType?.Name)</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(m => m.CheckInDate)</dt><dd class="col-sm-7">@Model.CheckInDate.ToString("yyyy-MM-dd")</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(m => m.CheckOutDate)</dt><dd class="col-sm-7">@Model.CheckOutDate.ToString("yyyy-MM-dd")</dd>
+                <dt class="col-sm-5">Nights</dt><dd class="col-sm-7">@Model.Nights</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(m => m.NumberOfGuests)</dt><dd class="col-sm-7">@Model.NumberOfGuests</dd>
+                <dt class="col-sm-5">Status</dt><dd class="col-sm-7"><partial name="_StatusBadge" model="Model.Status" /></dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-header">Billing</div><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Rate per Night</dt><dd class="col-sm-7">PHP @Model.Room?.RoomType?.RatePerNight.ToString("N2")</dd>
+                <dt class="col-sm-5">Total Cost</dt><dd class="col-sm-7">PHP @Model.TotalCost.ToString("N2")</dd>
+                <dt class="col-sm-5">Total Paid</dt><dd class="col-sm-7">PHP @paid.ToString("N2")</dd>
+                <dt class="col-sm-5">Balance</dt><dd class="col-sm-7">PHP @balance.ToString("N2")</dd>
+                <dt class="col-sm-5">Payment Status</dt><dd class="col-sm-7"><partial name="_StatusBadge" model="Model.PaymentStatus" /></dd>
+            </dl>
+        </div></div>
+    </div>
+</div>
+
+<h4 class="mt-4">Payments</h4>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark"><tr><th>Date</th><th>Amount</th><th>Method</th><th>Remarks</th></tr></thead>
+        <tbody>
+            @foreach (var p in Model.Payments.OrderBy(p => p.PaymentDate))
+            {
+                <tr>
+                    <td>@p.PaymentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>PHP @p.Amount.ToString("N2")</td>
+                    <td>@p.PaymentMethod</td>
+                    <td>@p.Remarks</td>
+                </tr>
+            }
+            @if (!Model.Payments.Any())
+            {
+                <tr><td colspan="4" class="text-center text-muted">No payments recorded.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Status != "Cancelled")
+{
+    <a class="btn btn-success" asp-controller="Payments" asp-action="Create" asp-route-reservationId="@Model.ReservationId">Record Payment</a>
+}
+<a class="btn btn-secondary" asp-action="Index">Back to Reservations</a>

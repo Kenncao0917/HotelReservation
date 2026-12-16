@@ -1,0 +1,37 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Total Rooms</div><div class="display-6">@Model.TotalRooms</div></div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Available Rooms</div><div class="display-6">@Model.AvailableRooms</div></div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Occupied Rooms</div><div class="display-6">@Model.OccupiedRooms</div></div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Arrivals Today</div><div class="display-6">@Model.ArrivalsToday</div></div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Departures Today</div><div class="display-6">@Model.DeparturesToday</div></div>
+    </div>
+    <div class="col-6 col-lg-4">
+        <div class="card stat-card p-3"><div class="text-muted">Active Reservations</div><div class="display-6">@Model.ActiveReservations</div></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Quick Actions</div>
+    <div class="card-body">
+        <a class="btn btn-primary me-2 mb-2" asp-controller="Reservations" asp-action="Availability">Check Room Availability</a>
+        <a class="btn btn-success me-2 mb-2" asp-controller="Reservations" asp-action="Create">New Reservation</a>
+        <a class="btn btn-outline-primary me-2 mb-2" asp-controller="Guests" asp-action="Create">Add Guest</a>
+        <a class="btn btn-outline-secondary mb-2" asp-controller="Reservations" asp-action="Index">View Reservations</a>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+@model IEnumerable<Guest>
+@{
+    ViewData["Title"] = "Guests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Guests</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add Guest</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-12 col-md-6 col-lg-4">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name, email or phone" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.FirstName)</th>
+                <th>@Html.DisplayNameFor(m => m.LastName)</th>
+                <th>@Html.DisplayNameFor(m => m.Email)</th>
+                <th>@Html.DisplayNameFor(m => m.Phone)</th>
+                <th style="width:230px">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr>
+                    <td>@g.FirstName</td>
+                    <td>@g.LastName</td>
+                    <td>@g.Email</td>
+                    <td>@g.Phone</td>
+                    <td>
+                        <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@g.GuestId">View</a>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@g.GuestId">Edit</a>
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@g.GuestId">Delete</a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-muted">No guests found.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

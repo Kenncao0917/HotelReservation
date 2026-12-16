@@ -1,0 +1,31 @@
+@model Reservation
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row">
+    <div class="col-12 col-md-6 mb-3">
+        <label asp-for="GuestId" class="form-label"></label>
+        <select asp-for="GuestId" asp-items="ViewBag.Guests" class="form-select"></select>
+        <span asp-validation-for="GuestId" class="text-danger"></span>
+        <div class="form-text">Guest not listed? <a asp-controller="Guests" asp-action="Create">Add a new guest</a> first.</div>
+    </div>
+    <div class="col-12 col-md-6 mb-3">
+        <label asp-for="RoomId" class="form-label"></label>
+        <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-select"></select>
+        <span asp-validation-for="RoomId" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4 mb-3">
+        <label asp-for="CheckInDate" class="form-label"></label>
+        <input asp-for="CheckInDate" class="form-control" />
+        <span asp-validation-for="CheckInDate" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4 mb-3">
+        <label asp-for="CheckOutDate" class="form-label"></label>
+        <input asp-for="CheckOutDate" class="form-control" />
+        <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4 mb-3">
+        <label asp-for="NumberOfGuests" class="form-label"></label>
+        <input asp-for="NumberOfGuests" class="form-control" />
+        <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+    </div>
+</div>

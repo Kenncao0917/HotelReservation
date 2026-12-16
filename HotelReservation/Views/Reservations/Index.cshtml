@@ -1,0 +1,79 @@
+@model IEnumerable<Reservation>
+@{
+    ViewData["Title"] = "Reservations";
+    string? selected = ViewBag.SelectedStatus as string;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Reservations</h2>
+    <div>
+        <a class="btn btn-outline-primary" asp-action="Availability">Check Availability</a>
+        <a class="btn btn-primary" asp-action="Create">+ New Reservation</a>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-12 col-md-4 col-lg-3">
+        <select name="status" class="form-select">
+            <option value="">All statuses</option>
+            @foreach (var s in new[] { "Confirmed", "CheckedIn", "CheckedOut", "Cancelled" })
+            {
+                <option value="@s" selected="@(selected == s)">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-secondary">Filter</button></div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th>
+                <th>Total</th><th>Status</th><th>Payment</th><th style="min-width:300px">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.ReservationId</td>
+                    <td>@r.Guest?.FullName</td>
+                    <td>@r.Room?.RoomNumber (@r.Room?.RoomType?.Name)</td>
+                    <td>@r.CheckInDate.ToString("yyyy-MM-dd")</td>
+                    <td>@r.CheckOutDate.ToString("yyyy-MM-dd")</td>
+                    <td>PHP @r.TotalCost.ToString("N2")</td>
+                    <td><partial name="_StatusBadge" model="r.Status" /></td>
+                    <td><partial name="_StatusBadge" model="r.PaymentStatus" /></td>
+                    <td>
+                        <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@r.ReservationId">View</a>
+                        @if (r.Status == "Confirmed")
+                        {
+                            <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@r.ReservationId">Edit</a>
+                            <form asp-action="CheckIn" asp-route-id="@r.ReservationId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Check-in</button>
+                            </form>
+                            <form asp-action="Cancel" asp-route-id="@r.ReservationId" method="post" class="d-inline"
+                                  onsubmit="return confirm('Cancel this reservation?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                            </form>
+                        }
+                        @if (r.Status == "CheckedIn")
+                        {
+                            <form asp-action="CheckOut" asp-route-id="@r.ReservationId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-dark">Check-out</button>
+                            </form>
+                        }
+                        @if (r.Status != "Cancelled")
+                        {
+                            <a class="btn btn-sm btn-outline-success" asp-controller="Payments" asp-action="Create" asp-route-reservationId="@r.ReservationId">Pay</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="9" class="text-center text-muted">No reservations found.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
